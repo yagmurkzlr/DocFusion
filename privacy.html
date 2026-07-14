@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizlilik Politikası — DocFusion</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:#04050f;color:#e2e8f0;line-height:1.7}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 64px;background:rgba(4,5,15,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(99,102,241,0.1);position:sticky;top:0;z-index:10}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:17px;font-weight:700;color:#fff}
+    .nav-logo svg{width:32px;height:32px}
+    .nav-back{font-size:14px;color:#94a3b8;text-decoration:none;transition:color .2s}
+    .nav-back:hover{color:#fff}
+    .content{max-width:760px;margin:0 auto;padding:64px 40px 96px}
+    .page-title{font-size:38px;font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+    .page-date{font-size:14px;color:#64748b;margin-bottom:48px}
+    h2{font-size:20px;font-weight:700;margin:40px 0 12px;color:#e2e8f0}
+    p{font-size:15.5px;color:#94a3b8;margin-bottom:14px}
+    ul{padding-left:22px;margin-bottom:14px}
+    li{font-size:15.5px;color:#94a3b8;margin-bottom:6px}
+    .highlight{background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.15);border-radius:12px;padding:20px 24px;margin:24px 0}
+    .highlight p{margin:0;color:#a5b4fc}
+    a{color:#818cf8;text-decoration:none}
+    a:hover{text-decoration:underline}
+    footer{border-top:1px solid rgba(255,255,255,0.06);padding:24px 64px;text-align:center;font-size:13px;color:#334155}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <rect width="44" height="44" rx="11" fill="url(#g)"/>
+      <path d="M13 8h16l5 5v21a2.5 2.5 0 0 1-2.5 2.5H13a2.5 2.5 0 0 1-2.5-2.5V10.5A2.5 2.5 0 0 1 13 8z" fill="white" fill-opacity="0.92"/>
+    </svg>
+    DocFusion
+  </a>
+  <a class="nav-back" href="index.html">← Ana Sayfa</a>
+</nav>
+
+<div class="content">
+  <h1 class="page-title">Gizlilik Politikası</h1>
+  <p class="page-date">Son güncelleme: Ocak 2025</p>
+
+  <div class="highlight">
+    <p>DocFusion, yüklediğiniz dosyaları <strong>yalnızca dönüştürme işlemi için</strong> kullanır ve <strong>2 saat içinde otomatik olarak siler</strong>. Kişisel hesap veya kayıt gerekmez.</p>
+  </div>
+
+  <h2>1. Veri Sorumlusu</h2>
+  <p>Bu gizlilik politikası, DocFusion ("biz", "hizmet") tarafından sunulan belge dönüştürme platformu için geçerlidir. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu olarak hizmet vermekteyiz.</p>
+
+  <h2>2. Topladığımız Veriler</h2>
+  <p>Hizmetimizi kullanırken aşağıdaki veriler geçici olarak işlenir:</p>
+  <ul>
+    <li><strong>Yüklenen dosyalar:</strong> Dönüştürme işlemi için sunucumuza yüklediğiniz belgeler. Yalnızca teknik işlem amacıyla kullanılır, içerik analizi yapılmaz.</li>
+    <li><strong>Dönüştürülen dosyalar:</strong> İşlem sonucu oluşturulan çıktı dosyaları.</li>
+    <li><strong>İşlem geçmişi:</strong> Tarayıcınızda (localStorage) saklanan yerel işlem geçmişi. Sunucumuzda yalnızca dosya adı ve tarih tutulur, dosya içeriği saklanmaz.</li>
+    <li><strong>IP adresi:</strong> Rate limiting (kötüye kullanım önleme) amacıyla geçici olarak işlenir, kayıt altına alınmaz.</li>
+  </ul>
+
+  <h2>3. Dosya Saklama Süresi</h2>
+  <p>Yüklediğiniz ve dönüştürülen tüm dosyalar, işlem tamamlandıktan en geç <strong>2 saat</strong> sonra sunucularımızdan kalıcı olarak silinir. Bu işlem otomatik olarak gerçekleşir ve geri alınamaz.</p>
+
+  <h2>4. Verilerin Kullanımı</h2>
+  <p>Topladığımız veriler yalnızca şu amaçlarla kullanılır:</p>
+  <ul>
+    <li>İstenen belge dönüştürme işlemini gerçekleştirmek</li>
+    <li>Hizmetin kötüye kullanılmasını önlemek (rate limiting)</li>
+    <li>Teknik sorunları tespit etmek ve gidermek</li>
+  </ul>
+  <p>Verileriniz; reklam, profil oluşturma veya üçüncü taraflarla paylaşma amacıyla kullanılmaz.</p>
+
+  <h2>5. Üçüncü Taraflar</h2>
+  <p>DocFusion, dosyalarınızı veya kişisel bilgilerinizi herhangi bir üçüncü tarafla paylaşmaz. Sitede reklam ağı veya izleme kodu (tracking script) bulunmamaktadır.</p>
+
+  <h2>6. Çerezler (Cookies)</h2>
+  <p>DocFusion yalnızca işlevsel amaçlı, zorunlu çerezler kullanır:</p>
+  <ul>
+    <li><strong>localStorage:</strong> Tema tercihinizi (açık/koyu) ve yerel işlem geçmişinizi tarayıcınızda saklar. Bu veriler sunucumuza gönderilmez.</li>
+  </ul>
+  <p>Analitik, pazarlama veya reklam çerezi kullanılmamaktadır.</p>
+
+  <h2>7. Güvenlik</h2>
+  <p>Dosyalarınız HTTPS üzerinden şifrelenmiş bağlantı ile aktarılır. Sunucularımız güncel güvenlik yamaları ile korunmaktadır. Dosyalar, yalnızca dönüştürme işlemi tamamlanana kadar sunucuda tutulur.</p>
+
+  <h2>8. KVKK Kapsamındaki Haklarınız</h2>
+  <p>6698 sayılı KVKK'nın 11. maddesi uyarınca aşağıdaki haklara sahipsiniz:</p>
+  <ul>
+    <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme</li>
+    <li>Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme</li>
+    <li>Kişisel verilerinizin silinmesini veya yok edilmesini isteme</li>
+    <li>Verilerinizin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme</li>
+  </ul>
+  <p>Haklarınızı kullanmak için <a href="mailto:info@docfusion.com">info@docfusion.com</a> adresine yazabilirsiniz.</p>
+
+  <h2>9. Politika Değişiklikleri</h2>
+  <p>Bu gizlilik politikası zaman zaman güncellenebilir. Önemli değişiklikler sitede duyurulacaktır. Politikanın güncel haline bu sayfadan her zaman ulaşabilirsiniz.</p>
+
+  <h2>10. İletişim</h2>
+  <p>Gizlilik politikamız hakkında sorularınız için: <a href="mailto:info@docfusion.com">info@docfusion.com</a></p>
+</div>
+
+<footer>
+  © 2025 DocFusion · <a href="index.html" style="color:#475569">Ana Sayfa</a> · <a href="terms.html" style="color:#475569">Kullanım Koşulları</a>
+</footer>
+
+</body>
+</html>

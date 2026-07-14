@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocFusion — Ücretsiz Belge Dönüştürme Platformu</title>
+  <meta name="description" content="PDF, Word, Excel ve görselleri saniyeler içinde dönüştürün. Türkçe OCR desteği, kayıt yok, reklam yok. Dosyalarınız 2 saat içinde silinir.">
+  <meta name="keywords" content="pdf dönüştür, pdf word, pdf excel, word pdf, excel pdf, türkçe ocr, belge dönüştürme, ücretsiz pdf">
+  <meta property="og:title" content="DocFusion — Ücretsiz Belge Dönüştürme">
+  <meta property="og:description" content="PDF, Word, Excel ve görselleri saniyeler içinde dönüştürün. Tamamen ücretsiz.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #04050f;
+      --surface:  rgba(12, 16, 38, 0.7);
+      --border:   rgba(99, 102, 241, 0.1);
+      --border-h: rgba(99, 102, 241, 0.35);
+      --accent:   #6366f1;
+      --accent2:  #8b5cf6;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --muted2:   #94a3b8;
+      --grad:     linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 5, 15, 0.85);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo svg { width: 36px; height: 36px; flex-shrink: 0; }
+    .nav-logo span { font-size: 18px; font-weight: 700; color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 14px; color: var(--muted2); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity .2s, transform .15s;
+    }
+    .nav-cta:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(99,102,241,.13), transparent 70%);
+      top: -200px; left: -150px;
+      animation-delay: 0s;
+    }
+    .blob-2 {
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(139,92,246,.10), transparent 70%);
+      bottom: -150px; right: -100px;
+      animation-delay: -4s;
+    }
+    .blob-3 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(99,102,241,.07), transparent 70%);
+      top: 40%; left: 50%; transform: translate(-50%,-50%);
+      animation-delay: -2s;
+    }
+    @keyframes blobFloat {
+      from { transform: scale(1) translate(0, 0); }
+      to   { transform: scale(1.08) translate(20px, 15px); }
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99,102,241,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, .1);
+      border: 1px solid rgba(99, 102, 241, .25);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #a5b4fc;
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #6366f1;
+      box-shadow: 0 0 8px #6366f1;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: 66px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+    .hero h1 .grad-text {
+      background: linear-gradient(135deg, #818cf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      position: relative;
+      font-size: 19px;
+      color: var(--muted2);
+      max-width: 560px;
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+    .hero-btns {
+      position: relative;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 40px rgba(99, 102, 241, .3);
+      transition: transform .15s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 55px rgba(99,102,241,.45); }
+    .btn-ghost {
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2); }
+
+    .hero-stats {
+      position: relative;
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 34px;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 96px 64px; max-width: 1240px; margin: 0 auto; }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+    .section-sub { font-size: 17px; color: var(--muted); max-width: 500px; line-height: 1.6; margin-bottom: 52px; }
+
+    /* ── FEATURE CARDS ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: border-color .2s, background .2s, transform .2s;
+      cursor: default;
+    }
+    .feature-card:hover {
+      border-color: var(--border-h);
+      background: rgba(99,102,241,.06);
+      transform: translateY(-3px);
+    }
+    .fc-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    .fc-title { font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+    .fc-desc { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .fc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      background: rgba(99,102,241,.1);
+      color: #a5b4fc;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .tag-green { background: rgba(34,197,94,.1); color: #86efac; }
+    .tag-blue  { background: rgba(59,130,246,.1); color: #93c5fd; }
+
+    /* ── STEPS ── */
+    .steps-section {
+      background: rgba(99,102,241,.03);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-inner { max-width: 1240px; margin: 0 auto; padding: 96px 64px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .step { text-align: center; padding: 36px 28px; }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 auto 22px;
+      box-shadow: 0 0 32px rgba(99,102,241,.35);
+    }
+    .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .step p { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+
+    /* ── PRIVACY ── */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+    .priv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-color .2s;
+    }
+    .priv-card:hover { border-color: var(--border-h); }
+    .priv-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .priv-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .priv-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 80px 40px; text-align: center; }
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(99,102,241,.12), rgba(139,92,246,.08));
+      border: 1px solid rgba(99,102,241,.2);
+      border-radius: 28px;
+      padding: 64px 48px;
+    }
+    .cta-inner h2 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; }
+    .cta-inner p { font-size: 17px; color: var(--muted2); margin-bottom: 36px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 32px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer-logo svg { width: 28px; height: 28px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 13px; color: #334155; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px 48px; min-height: auto; padding-top: 80px; }
+      .hero h1 { font-size: 38px; letter-spacing: -1px; }
+      .hero-sub { font-size: 16px; }
+      .hero-stats { gap: 28px; margin-top: 48px; }
+      .section { padding: 60px 24px; }
+      .features-grid, .steps-grid, .privacy-grid { grid-template-columns: 1fr; }
+      .steps-inner { padding: 60px 24px; }
+      .section-title { font-size: 30px; }
+      .cta-inner { padding: 40px 24px; }
+      .cta-inner h2 { font-size: 30px; }
+      footer { padding: 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+        </linearGradient>
+      </defs>
+      <rect width="44" height="44" rx="11" fill="url(#lg1)"/>
+      <rect x="6" y="13" width="18" height="22" rx="3" fill="white" fill-opacity="0.2"/>
+      <path d="M13 8h16l5 5v21a2.5 2.5 0 0 1-2.5 2.5H13a2.5 2.5 0 0 1-2.5-2.5V10.5A2.5 2.5 0 0 1 13 8z" fill="white" fill-opacity="0.92"/>
+      <path d="M29 8L34 13H29V8Z" fill="#6366f1" fill-opacity="0.25"/>
+      <rect x="16" y="18" width="9" height="1.8" rx="0.9" fill="#6366f1" fill-opacity="0.75"/>
+      <rect x="16" y="22" width="13" height="1.8" rx="0.9" fill="#8b5cf6" fill-opacity="0.55"/>
+      <rect x="16" y="26" width="7" height="1.8" rx="0.9" fill="#6366f1" fill-opacity="0.4"/>
+      <circle cx="33.5" cy="33.5" r="7" fill="url(#lg1)"/>
+      <path d="M30.5 33.5h6M34 30.5l3 3-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>DocFusion</span>
+  </a>
+  <div class="nav-links">
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#nasil-calisir">Nasıl Çalışır?</a>
+    <a href="#gizlilik">Gizlilik</a>
+  </div>
+  <a class="nav-cta" href="app.html">Uygulamayı Aç →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="bg-grid"></div>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    Tamamen Ücretsiz &nbsp;·&nbsp; Türkçe OCR Desteği &nbsp;·&nbsp; Kayıt Yok
+  </div>
+
+  <h1>Belgelerinizi<br><span class="grad-text">Saniyeler İçinde</span><br>Dönüştürün</h1>
+
+  <p class="hero-sub">
+    PDF, Word, Excel ve görseller arası dönüşüm. Reklam yok, hesap yok.
+    Dosyalarınız 2 saat içinde otomatik olarak silinir.
+  </p>
+
+  <div class="hero-btns">
+    <a class="btn-primary" href="app.html">
+      Hemen Başla
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a class="btn-ghost" href="#nasil-calisir">Nasıl Çalışır?</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Dönüşüm Formatı</div></div>
+    <div class="stat"><div class="stat-num">%100</div><div class="stat-label">Ücretsiz</div></div>
+    <div class="stat"><div class="stat-num">2sa</div><div class="stat-label">Sonra Dosya Silinir</div></div>
+    <div class="stat"><div class="stat-num">TR</div><div class="stat-label">Türkçe OCR</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div id="ozellikler">
+  <div class="section">
+    <div class="section-tag">Özellikler</div>
+    <div class="section-title">Her Format, Tek Platform</div>
+    <div class="section-sub">Farklı araçlar aramak zorunda değilsiniz. Tüm belge dönüşümleri tek çatı altında.</div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(239,68,68,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="fc-title">PDF Dönüştürme</div>
+        <div class="fc-desc">PDF dosyalarını yüksek kalitede farklı formatlara dönüştürün. Toplu işlem desteği.</div>
+        <div class="fc-tags">
+          <span class="tag">→ Word</span><span class="tag">→ Excel</span><span class="tag">→ PPT</span>
+          <span class="tag">→ JPG</span><span class="tag">→ PNG</span><span class="tag">→ TXT</span>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(59,130,246,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="fc-title">Word Dönüştürme</div>
+        <div class="fc-desc">Word belgelerinizi istediğiniz formata çevirin. Birden fazla dosyayı birleştirin.</div>
+        <div class="fc-tags"><span class="tag tag-blue">→ PDF</span><span class="tag tag-blue">→ Excel</span><span class="tag tag-blue">→ JPG</span><span class="tag tag-blue">Birleştir</span></div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(34,197,94,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        </div>
+        <div class="fc-title">Excel Dönüştürme</div>
+        <div class="fc-desc">Excel tablolarınızı PDF, Word veya CSV olarak dışa aktarın.</div>
+        <div class="fc-tags"><span class="tag tag-green">→ PDF</span><span class="tag tag-green">→ CSV</span><span class="tag tag-green">→ Word</span><span class="tag tag-green">→ JPG</span></div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(245,158,11,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="fc-title">Görsel Dönüştürme</div>
+        <div class="fc-desc">Resimleri PDF veya Word'e dönüştürün, metin içeriğini OCR ile çıkarın.</div>
+        <div class="fc-tags"><span class="tag">→ PDF</span><span class="tag">→ Word</span><span class="tag">→ Excel</span><span class="tag">OCR</span></div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:rgba(139,92,246,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M8 5.2C8.5 4 10 2 12 2s3.5 2 4 3.2"/></svg>
+        </div>
+        <div class="fc-title">PDF Düzenleme</div>
+        <div class="fc-desc">PDF birleştir, böl, döndür. Filigran ekle, sayfa numarası ekle, sayfa sil.</div>
+        <div class="fc-tags"><span class="tag">Birleştir</span><span class="tag">Böl</span><span class="tag">Döndür</span><span class="tag">Filigran</span></div>
+      </div>
+
+      <div class="feature-card" style="border-color:rgba(99,102,241,.2);background:rgba(99,102,241,.05)">
+        <div class="fc-icon" style="background:rgba(99,102,241,.15)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+        <div class="fc-title">Türkçe OCR</div>
+        <div class="fc-desc">Taranmış belgelerden Türkçe ve İngilizce metin tanıma. Tesseract v5 + EasyOCR motoru.</div>
+        <div class="fc-tags">
+          <span class="tag" style="background:rgba(99,102,241,.2);color:#818cf8">Türkçe</span>
+          <span class="tag" style="background:rgba(99,102,241,.2);color:#818cf8">İngilizce</span>
+          <span class="tag" style="background:rgba(99,102,241,.2);color:#818cf8">PDF çıktı</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEPS -->
+<div id="nasil-calisir" class="steps-section">
+  <div class="steps-inner">
+    <div style="text-align:center">
+      <div class="section-tag" style="text-align:center">Nasıl Çalışır?</div>
+      <div class="section-title" style="font-size:38px;text-align:center">3 Adımda Hazır</div>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Dosyanı Yükle</h3>
+        <p>PDF, Word, Excel veya görsel dosyanı sürükle-bırak ya da bilgisayarından seç. Aynı anda birden fazla dosya yükleyebilirsin.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Format Seç</h3>
+        <p>Dönüştürmek istediğin formatı seç. OCR için dil, PDF için DPI ve yönlendirme gibi ek ayarlar sunulur.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>İndir</h3>
+        <p>Dönüşüm tamamlandığında dosyan indirilmeye hazır. Hesap veya kayıt gerekmez. Dosyalar 2 saat sonra otomatik silinir.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY -->
+<div id="gizlilik">
+  <div class="section">
+    <div class="section-tag">Gizlilik & Güven</div>
+    <div class="section-title">Dosyalarınız Güvende</div>
+    <div class="section-sub">Belgeleriniz hiçbir zaman kalıcı olarak saklanmaz. Sunucuya gelen her dosya otomatik temizlenir.</div>
+    <div class="privacy-grid">
+      <div class="priv-card">
+        <div class="priv-icon" style="background:rgba(99,102,241,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <div>
+          <h3>2 Saatte Otomatik Silme</h3>
+          <p>Yüklediğiniz ve oluşturulan tüm dosyalar 2 saat içinde sunucudan kalıcı olarak silinir.</p>
+        </div>
+      </div>
+      <div class="priv-card">
+        <div class="priv-icon" style="background:rgba(34,197,94,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="18" y1="11" x2="18" y2="17"/><line x1="21" y1="14" x2="15" y2="14"/></svg>
+        </div>
+        <div>
+          <h3>Kayıt Zorunlu Değil</h3>
+          <p>Hesap açmanız gerekmez. Kişisel bilgi toplamıyoruz. Direkt kullanmaya başlayın.</p>
+        </div>
+      </div>
+      <div class="priv-card">
+        <div class="priv-icon" style="background:rgba(245,158,11,.1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </div>
+        <div>
+          <h3>Reklam Yok</h3>
+          <p>Hiçbir reklam ağı veya izleme kodu yok. Dosyalarınız üçüncü taraflarla asla paylaşılmaz.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Hemen Deneyin</h2>
+    <p>Kayıt yok, kredi kartı yok. Sadece dosyanızı yükleyin ve dönüştürün.</p>
+    <a class="btn-primary" href="app.html" style="font-size:17px;padding:18px 40px;display:inline-flex">
+      Uygulamayı Aç
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="/">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="flg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <rect width="44" height="44" rx="11" fill="url(#flg)"/>
+      <path d="M13 8h16l5 5v21a2.5 2.5 0 0 1-2.5 2.5H13a2.5 2.5 0 0 1-2.5-2.5V10.5A2.5 2.5 0 0 1 13 8z" fill="white" fill-opacity="0.92"/>
+    </svg>
+    DocFusion
+  </a>
+  <div class="footer-links">
+    <a href="#ozellikler">Özellikler</a>
+    <a href="privacy.html">Gizlilik Politikası</a>
+    <a href="terms.html">Kullanım Koşulları</a>
+    <a href="app.html">Uygulama</a>
+  </div>
+  <span class="footer-copy">© 2025 DocFusion · Tüm hakları saklıdır</span>
+</footer>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

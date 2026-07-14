@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+slowapi
+python-dotenv
+python-multipart
+pymupdf
+pypdf
+python-docx
+openpyxl
+python-pptx
+pillow
+docx2pdf
+pytesseract
+opencv-python
+numpy
+easyocr
+pywin32
