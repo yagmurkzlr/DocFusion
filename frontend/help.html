@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yardım Merkezi — DocFusion</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link href="vendor/fonts/dm-sans.css" rel="stylesheet">
+  <link rel="stylesheet" href="help.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <rect width="44" height="44" rx="11" fill="url(#g)"/>
+      <path d="M13 8h16l5 5v21a2.5 2.5 0 0 1-2.5 2.5H13a2.5 2.5 0 0 1-2.5-2.5V10.5A2.5 2.5 0 0 1 13 8z" fill="white" fill-opacity="0.92"/>
+    </svg>
+    DocFusion
+  </a>
+  <div class="nav-links">
+    <a class="nav-back" href="app.html">Uygulamaya Git</a>
+    <a class="nav-back" href="index.html">← Ana Sayfa</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <aside class="toc">
+    <div class="toc-title">İçindekiler</div>
+    <a href="#giris">DocFusion Nedir?</a>
+    <a href="#nasil">Nasıl Kullanılır?</a>
+    <a href="#pdf-duzenleme">PDF Düzenleme</a>
+    <a href="#pdf-donusturme">PDF Dönüştürme</a>
+    <a href="#ocr">OCR (Metin Tanıma)</a>
+    <a href="#word">Word İşlemleri</a>
+    <a href="#excel">Excel İşlemleri</a>
+    <a href="#gorsel">Görsel İşlemleri</a>
+    <a href="#toplu">Toplu İşlem</a>
+    <a href="#gizlilik">Gizlilik ve Çevrimdışı Kullanım</a>
+    <a href="#ayarlar">Ayarlar</a>
+    <a href="#sss">Sık Sorulan Sorular</a>
+  </aside>
+
+  <main class="content">
+
+    <section id="giris">
+      <span class="eyebrow">Yardım Merkezi</span>
+      <h1 class="page-title">DocFusion nasıl kullanılır?</h1>
+      <p class="lead">DocFusion; PDF, Word, Excel ve görsel dosyalarınızı dönüştürmenizi ve düzenlemenizi sağlar. Tüm işlemler doğrudan bilgisayarınızda yapılır; dosyalarınız hiçbir yere yüklenmez ve internet bağlantısı gerekmez.</p>
+
+      <div class="highlight">
+        <p><strong>Kısaca:</strong> Soldan bir işlem seçin, dosyanızı sürükleyip bırakın, <strong>İşlemi Başlat</strong>'a basın. Sonuç otomatik olarak bilgisayarınıza iner.</p>
+      </div>
+    </section>
+
+    <section id="nasil">
+      <h2>Nasıl Kullanılır?</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><span>Sol menüden yapmak istediğiniz işlemi seçin.</span></div>
+        <div class="step"><b>2</b><span>Dosyanızı yükleme alanına sürükleyin veya seçin.</span></div>
+        <div class="step"><b>3</b><span>Varsa işlem ayarlarını (sayfa numarası, OCR dili vb.) kontrol edin.</span></div>
+        <div class="step"><b>4</b><span><strong>İşlemi Başlat</strong>'a basın; çıktı otomatik iner.</span></div>
+      </div>
+      <p>Tek bir çıktı oluşursa dosya doğrudan iner. Birden fazla çıktı oluşursa (ör. her sayfa ayrı JPG) hepsi tek bir ZIP dosyasında iner. Son çıktıya tıklayarak dosyayı tekrar indirebilirsiniz.</p>
+    </section>
+
+    <section id="pdf-duzenleme">
+      <h2>PDF Düzenleme</h2>
+      <p>Mevcut PDF dosyanız üzerinde birden fazla düzenlemeyi tek seferde uygulayabilirsiniz.</p>
+      <div class="grid">
+        <div class="card"><h3>Sayfa Silme</h3><p>İstenmeyen sayfaları kaldırır.</p></div>
+        <div class="card"><h3>Sayfa Döndürme</h3><p>Yanlış yöndeki sayfaları 90°, 180° veya 270° döndürür.</p></div>
+        <div class="card"><h3>Sayfa Numarası</h3><p>Her sayfaya "1, 2, 3" veya "Sayfa 1 / 10" ekler.</p></div>
+        <div class="card"><h3>Filigran</h3><p>Metin veya logo ile filigran ekler; renk, açı ve saydamlık ayarlanabilir.</p></div>
+      </div>
+      <div class="note">Sayfa numaralarını virgülle (<code>1,3,5</code>) veya aralık olarak (<code>2-4</code>) yazabilirsiniz.</div>
+    </section>
+
+    <section id="pdf-donusturme">
+      <h2>PDF Dönüştürme</h2>
+      <ul>
+        <li><strong>PDF → Word / Excel:</strong> Metin ve tablolar çıkarılır. Taranmış sayfalar otomatik olarak OCR ile okunur.</li>
+        <li><strong>PDF → PowerPoint:</strong> Her sayfa bir slayt olur.</li>
+        <li><strong>PDF → JPG / PNG:</strong> Her sayfa ayrı bir görsel olur.</li>
+        <li><strong>PDF → TXT:</strong> Sayfalardaki metin düz metin dosyasına aktarılır.</li>
+        <li><strong>PDF → OCR:</strong> Taranmış PDF, metni seçilebilir ve aranabilir hale getirilir.</li>
+        <li><strong>PDF Birleştir / Böl:</strong> Birden fazla PDF'i birleştirir ya da bir PDF'i sayfalarına ayırır.</li>
+      </ul>
+    </section>
+
+    <section id="ocr">
+      <h2>OCR (Metin Tanıma)</h2>
+      <p>OCR, resim veya taranmış belgelerdeki yazıları tanıyarak dijital metne dönüştürür. DocFusion Türkçe ve İngilizce metinleri tanır.</p>
+      <ul>
+        <li>Metin seçilebilir, kopyalanabilir ve aranabilir hale gelir.</li>
+        <li>OCR dilini işlem ayarlarından veya <strong>Ayarlar</strong>'dan seçebilirsiniz.</li>
+        <li>En iyi sonuç için net, düz ve yüksek çözünürlüklü görseller kullanın.</li>
+      </ul>
+      <div class="note">OCR işlemleri bilgisayarınızın işlemcisini kullanır; çok sayfalı belgelerde sayfa başına birkaç saniye sürebilir.</div>
+    </section>
+
+    <section id="word">
+      <h2>Word İşlemleri</h2>
+      <ul>
+        <li><strong>Word → PDF / JPG:</strong> Belge sayfa sayfa görüntülenip PDF veya JPG'ye çevrilir.</li>
+        <li><strong>Word → Excel:</strong> Paragraflar ve tablolar Excel'e aktarılır.</li>
+        <li><strong>Word Birleştir:</strong> Birden fazla .docx dosyası tek belgede birleştirilir.</li>
+        <li><strong>Word Resimleri Çıkar:</strong> Belgedeki tüm resimler ayrı dosyalar olarak indirilir.</li>
+      </ul>
+      <div class="note">Word işlemleri yalnızca <code>.docx</code> dosyalarını destekler. Eski <code>.doc</code> dosyalarını önce Word'de .docx olarak kaydedin.</div>
+    </section>
+
+    <section id="excel">
+      <h2>Excel İşlemleri</h2>
+      <ul>
+        <li><strong>Excel → PDF / JPG:</strong> Sayfalar tablo görünümüyle PDF'e veya görsele çevrilir. Dikey/yatay sayfa yönü seçilebilir.</li>
+        <li><strong>Excel → Word:</strong> Her çalışma sayfası Word'de bir tabloya dönüşür.</li>
+        <li><strong>Excel → CSV / CSV → Excel:</strong> Türkçe karakterler korunur, noktalı virgül ayırıcı kullanılır.</li>
+      </ul>
+    </section>
+
+    <section id="gorsel">
+      <h2>Görsel İşlemleri</h2>
+      <ul>
+        <li><strong>Resim → PDF:</strong> Her görsel ayrı PDF olur; birden fazla görselde ayrıca hepsini içeren birleşik bir PDF de oluşturulur.</li>
+        <li><strong>Resim → Word / Excel:</strong> Görseldeki metin ve tablolar OCR ile okunup aktarılır.</li>
+        <li><strong>Resim → OCR:</strong> Görselden aranabilir PDF oluşturulur.</li>
+      </ul>
+      <div class="note">Desteklenen biçimler: JPG, PNG, WEBP, BMP, GIF.</div>
+    </section>
+
+    <section id="toplu">
+      <h2>Toplu İşlem</h2>
+      <p>Aynı anda birden fazla dosya seçerek hepsini tek seferde dönüştürebilirsiniz. İlerleme çubuğu kaçıncı dosyada ve sayfada olunduğunu gösterir. İşlem sürerken başka sekmeye geçebilirsiniz.</p>
+    </section>
+
+    <section id="gizlilik">
+      <h2>Gizlilik ve Çevrimdışı Kullanım</h2>
+      <ul>
+        <li>Dosyalarınız bilgisayarınızdan hiç çıkmaz; dönüştürme bilgisayarınızda yapılır.</li>
+        <li>OCR dahil tüm işlemler internet bağlantısı olmadan çalışır.</li>
+        <li>İşlem geçmişi yalnızca bu bilgisayarda tutulur ve <strong>Ayarlar</strong>'dan silinebilir.</li>
+      </ul>
+    </section>
+
+    <section id="ayarlar">
+      <h2>Ayarlar</h2>
+      <p>Uygulamadaki <strong>Araçlar → Ayarlar</strong> bölümünden şunları değiştirebilirsiniz:</p>
+      <ul>
+        <li>Tema (koyu / açık)</li>
+        <li>Varsayılan OCR dili</li>
+        <li>Excel çıktıları için varsayılan sayfa yönü</li>
+        <li>İşlem geçmişini temizleme</li>
+      </ul>
+    </section>
+
+    <section id="sss">
+      <h2>Sık Sorulan Sorular</h2>
+      <details class="faq">
+        <summary>Dosyalarım bir yere yükleniyor mu?</summary>
+        <p>Hayır. Tüm işlemler bilgisayarınızda yapılır, dosyalar hiçbir yere gönderilmez.</p>
+      </details>
+      <details class="faq">
+        <summary>İşlem çok uzun sürüyor, ne yapmalıyım?</summary>
+        <p>OCR ve büyük dosyalar işlemci gücüne bağlıdır. Daha az dosyayla deneyin veya diğer ağır programları kapatın.</p>
+      </details>
+      <details class="faq">
+        <summary>Word → PDF çıktısında metni seçemiyorum.</summary>
+        <p>Word ve Excel'den oluşturulan PDF'ler sayfa görüntüsü olarak hazırlanır. Metni aranabilir yapmak için çıktıyı <strong>PDF → OCR</strong> işleminden geçirebilirsiniz.</p>
+      </details>
+      <details class="faq">
+        <summary>Şifreli PDF'leri dönüştürebilir miyim?</summary>
+        <p>Hayır. Şifreli PDF'lerin önce şifresini kaldırmanız gerekir.</p>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  © 2025 DocFusion · <a href="index.html">Ana Sayfa</a> · <a href="privacy.html">Gizlilik Politikası</a> · <a href="terms.html">Kullanım Koşulları</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+# GitHub'a yüklenmeyecekler
+
+# Exe üretme araçları ve üretilen exe (npm install ile yeniden gelir)
+desktop/node_modules/
+desktop/dist/
+
+# Eski backend: Python ortamı ve kişisel veriler
+backend/venv/
+backend/__pycache__/
+backend/outputs/
+backend/uploads/
+backend/history.json
+backend/.env
+
+# Claude önizleme ayarı
+.claude/
+
+# Sistem dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store

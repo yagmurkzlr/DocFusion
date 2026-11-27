@@ -6,8 +6,7 @@
   <title>Gizlilik Politikası — DocFusion</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="vendor/fonts/dm-sans.css" rel="stylesheet">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'DM Sans',sans-serif;background:#04050f;color:#e2e8f0;line-height:1.7}
@@ -49,7 +48,7 @@
   <p class="page-date">Son güncelleme: Ocak 2025</p>
 
   <div class="highlight">
-    <p>DocFusion, yüklediğiniz dosyaları <strong>yalnızca dönüştürme işlemi için</strong> kullanır ve <strong>2 saat içinde otomatik olarak siler</strong>. Kişisel hesap veya kayıt gerekmez.</p>
+    <p>DocFusion, seçtiğiniz dosyaları <strong>doğrudan bilgisayarınızda</strong> işler; dosyalarınız <strong>hiçbir yere yüklenmez</strong>. Kişisel hesap veya kayıt gerekmez.</p>
   </div>
 
   <h2>1. Veri Sorumlusu</h2>
@@ -58,20 +57,18 @@
   <h2>2. Topladığımız Veriler</h2>
   <p>Hizmetimizi kullanırken aşağıdaki veriler geçici olarak işlenir:</p>
   <ul>
-    <li><strong>Yüklenen dosyalar:</strong> Dönüştürme işlemi için sunucumuza yüklediğiniz belgeler. Yalnızca teknik işlem amacıyla kullanılır, içerik analizi yapılmaz.</li>
+    <li><strong>Seçilen dosyalar:</strong> Dönüştürme için seçtiğiniz belgeler yalnızca bilgisayarınızın belleğinde işlenir. Hiçbir yere gönderilmez ve saklanmaz.</li>
     <li><strong>Dönüştürülen dosyalar:</strong> İşlem sonucu oluşturulan çıktı dosyaları.</li>
-    <li><strong>İşlem geçmişi:</strong> Tarayıcınızda (localStorage) saklanan yerel işlem geçmişi. Sunucumuzda yalnızca dosya adı ve tarih tutulur, dosya içeriği saklanmaz.</li>
-    <li><strong>IP adresi:</strong> Rate limiting (kötüye kullanım önleme) amacıyla geçici olarak işlenir, kayıt altına alınmaz.</li>
+    <li><strong>İşlem geçmişi:</strong> Uygulama içinde saklanan yerel işlem geçmişi. Bu bilgi yalnızca sizin cihazınızda tutulur.</li>
   </ul>
 
   <h2>3. Dosya Saklama Süresi</h2>
-  <p>Yüklediğiniz ve dönüştürülen tüm dosyalar, işlem tamamlandıktan en geç <strong>2 saat</strong> sonra sunucularımızdan kalıcı olarak silinir. Bu işlem otomatik olarak gerçekleşir ve geri alınamaz.</p>
+  <p>Dosyalarınız bilgisayarınızdan hiç çıkmadığı için tarafımızda saklanacak bir veri yoktur. Programı kapattığınızda bellekteki dosyalar da silinir.</p>
 
   <h2>4. Verilerin Kullanımı</h2>
   <p>Topladığımız veriler yalnızca şu amaçlarla kullanılır:</p>
   <ul>
     <li>İstenen belge dönüştürme işlemini gerçekleştirmek</li>
-    <li>Hizmetin kötüye kullanılmasını önlemek (rate limiting)</li>
     <li>Teknik sorunları tespit etmek ve gidermek</li>
   </ul>
   <p>Verileriniz; reklam, profil oluşturma veya üçüncü taraflarla paylaşma amacıyla kullanılmaz.</p>
@@ -82,12 +79,12 @@
   <h2>6. Çerezler (Cookies)</h2>
   <p>DocFusion yalnızca işlevsel amaçlı, zorunlu çerezler kullanır:</p>
   <ul>
-    <li><strong>localStorage:</strong> Tema tercihinizi (açık/koyu) ve yerel işlem geçmişinizi tarayıcınızda saklar. Bu veriler sunucumuza gönderilmez.</li>
+    <li><strong>localStorage:</strong> Tema tercihinizi, ayarlarınızı ve yerel işlem geçmişinizi bilgisayarınızda saklar. Bu veriler hiçbir yere gönderilmez.</li>
   </ul>
   <p>Analitik, pazarlama veya reklam çerezi kullanılmamaktadır.</p>
 
   <h2>7. Güvenlik</h2>
-  <p>Dosyalarınız HTTPS üzerinden şifrelenmiş bağlantı ile aktarılır. Sunucularımız güncel güvenlik yamaları ile korunmaktadır. Dosyalar, yalnızca dönüştürme işlemi tamamlanana kadar sunucuda tutulur.</p>
+  <p>Dönüştürme işlemleri bilgisayarınızda yapılır; dosya içerikleri internet üzerinden aktarılmaz. Tüm dönüştürme bileşenleri (OCR dil paketleri dahil) programın içinde gelir, internet bağlantısı gerekmez.</p>
 
   <h2>8. KVKK Kapsamındaki Haklarınız</h2>
   <p>6698 sayılı KVKK'nın 11. maddesi uyarınca aşağıdaki haklara sahipsiniz:</p>
@@ -97,13 +94,9 @@
     <li>Kişisel verilerinizin silinmesini veya yok edilmesini isteme</li>
     <li>Verilerinizin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme</li>
   </ul>
-  <p>Haklarınızı kullanmak için <a href="mailto:info@docfusion.com">info@docfusion.com</a> adresine yazabilirsiniz.</p>
 
   <h2>9. Politika Değişiklikleri</h2>
   <p>Bu gizlilik politikası zaman zaman güncellenebilir. Önemli değişiklikler sitede duyurulacaktır. Politikanın güncel haline bu sayfadan her zaman ulaşabilirsiniz.</p>
-
-  <h2>10. İletişim</h2>
-  <p>Gizlilik politikamız hakkında sorularınız için: <a href="mailto:info@docfusion.com">info@docfusion.com</a></p>
 </div>
 
 <footer>

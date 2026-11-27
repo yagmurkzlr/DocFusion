@@ -4,15 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DocFusion — Ücretsiz Belge Dönüştürme Platformu</title>
-  <meta name="description" content="PDF, Word, Excel ve görselleri saniyeler içinde dönüştürün. Türkçe OCR desteği, kayıt yok, reklam yok. Dosyalarınız 2 saat içinde silinir.">
+  <meta name="description" content="PDF, Word, Excel ve görselleri saniyeler içinde dönüştürün. Türkçe OCR desteği, kayıt yok, reklam yok. Dosyalarınız bilgisayarınızda işlenir, hiçbir yere yüklenmez. İnternet gerekmez.">
   <meta name="keywords" content="pdf dönüştür, pdf word, pdf excel, word pdf, excel pdf, türkçe ocr, belge dönüştürme, ücretsiz pdf">
   <meta property="og:title" content="DocFusion — Ücretsiz Belge Dönüştürme">
   <meta property="og:description" content="PDF, Word, Excel ve görselleri saniyeler içinde dönüştürün. Tamamen ücretsiz.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link href="vendor/fonts/dm-sans.css" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -462,7 +460,7 @@
 
   <p class="hero-sub">
     PDF, Word, Excel ve görseller arası dönüşüm. Reklam yok, hesap yok.
-    Dosyalarınız 2 saat içinde otomatik olarak silinir.
+    Dosyalarınız bilgisayarınızda işlenir, hiçbir yere yüklenmez. İnternet gerekmez.
   </p>
 
   <div class="hero-btns">
@@ -476,7 +474,7 @@
   <div class="hero-stats">
     <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Dönüşüm Formatı</div></div>
     <div class="stat"><div class="stat-num">%100</div><div class="stat-label">Ücretsiz</div></div>
-    <div class="stat"><div class="stat-num">2sa</div><div class="stat-label">Sonra Dosya Silinir</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">İnternet Gereksinimi</div></div>
     <div class="stat"><div class="stat-num">TR</div><div class="stat-label">Türkçe OCR</div></div>
   </div>
 </section>
@@ -574,7 +572,7 @@
       <div class="step">
         <div class="step-num">3</div>
         <h3>İndir</h3>
-        <p>Dönüşüm tamamlandığında dosyan indirilmeye hazır. Hesap veya kayıt gerekmez. Dosyalar 2 saat sonra otomatik silinir.</p>
+        <p>Dönüşüm tamamlandığında dosyan indirilmeye hazır. Hesap veya kayıt gerekmez. Dosyaların cihazından hiç çıkmaz.</p>
       </div>
     </div>
   </div>
@@ -585,15 +583,15 @@
   <div class="section">
     <div class="section-tag">Gizlilik & Güven</div>
     <div class="section-title">Dosyalarınız Güvende</div>
-    <div class="section-sub">Belgeleriniz hiçbir zaman kalıcı olarak saklanmaz. Sunucuya gelen her dosya otomatik temizlenir.</div>
+    <div class="section-sub">Tüm dönüştürmeler doğrudan bilgisayarınızda yapılır. Belgeleriniz hiçbir yere gönderilmez.</div>
     <div class="privacy-grid">
       <div class="priv-card">
         <div class="priv-icon" style="background:rgba(99,102,241,.1)">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
         </div>
         <div>
-          <h3>2 Saatte Otomatik Silme</h3>
-          <p>Yüklediğiniz ve oluşturulan tüm dosyalar 2 saat içinde sunucudan kalıcı olarak silinir.</p>
+          <h3>Dosyalar Cihazınızda Kalır</h3>
+          <p>Seçtiğiniz ve oluşturulan tüm dosyalar yalnızca bilgisayarınızda işlenir; hiçbir yere yüklenmez veya saklanmaz.</p>
         </div>
       </div>
       <div class="priv-card">
@@ -622,7 +620,7 @@
 <section class="cta-section">
   <div class="cta-inner">
     <h2>Hemen Deneyin</h2>
-    <p>Kayıt yok, kredi kartı yok. Sadece dosyanızı yükleyin ve dönüştürün.</p>
+    <p>Kayıt yok, kredi kartı yok, internet yok. Sadece dosyanızı seçin ve dönüştürün.</p>
     <a class="btn-primary" href="app.html" style="font-size:17px;padding:18px 40px;display:inline-flex">
       Uygulamayı Aç
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -651,7 +649,7 @@
 
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 </script>
 </body>

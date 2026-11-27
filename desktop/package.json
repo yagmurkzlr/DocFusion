@@ -1,0 +1,63 @@
+{
+  "name": "docfusion",
+  "productName": "DocFusion",
+  "version": "1.0.0",
+  "description": "DocFusion — PDF, Word, Excel ve görsel dönüştürme (çevrimdışı masaüstü uygulaması)",
+  "author": "DocFusion",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.docfusion.desktop",
+    "productName": "DocFusion",
+    "copyright": "© 2025 DocFusion",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend",
+        "to": "frontend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DocFusion",
+      "artifactName": "DocFusion-Kurulum-${version}.exe",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055"
+    }
+  }
+}

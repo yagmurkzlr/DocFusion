@@ -1,0 +1,46 @@
+{
+  "name": "DocFusion — Belge Dönüştürme",
+  "short_name": "DocFusion",
+  "description": "PDF, Word, Excel ve görselleri ücretsiz dönüştürün. Türkçe OCR desteği.",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#04050f",
+  "theme_color": "#6366f1",
+  "lang": "tr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "PDF Dönüştür",
+      "url": "/app.html?category=pdf",
+      "description": "PDF dosyalarını dönüştür"
+    },
+    {
+      "name": "OCR",
+      "url": "/app.html?category=gorsel",
+      "description": "Belgelerden metin çıkar"
+    }
+  ]
+}

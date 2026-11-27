@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /uploads/
+Disallow: /outputs/
+
+Sitemap: https://docfusion.com/sitemap.xml
