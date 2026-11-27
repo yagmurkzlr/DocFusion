@@ -68,15 +68,21 @@ Tüm işlemler bilgisayarınızda yapılır; dosyalarınız internete gönderilm
 - `desktop/`: Windows masaüstü uygulaması (Electron)
 - `backend/`: önceki sürümün Python (FastAPI) sunucu kodu, artık kullanılmıyor
 
-## ▶️ Çalıştırma
+## ▶️ Kurulum
 
-Windows kurulum dosyası üretmek için ([Node.js](https://nodejs.org) gerekir):
+1. Sağdaki **Releases** bölümünden `DocFusion-Kurulum-1.0.0.exe` dosyasını indirin.
+2. Dosyayı çalıştırıp kurun.
+3. Masaüstündeki **DocFusion** simgesinden açın.
 
-```
-cd desktop
-npm install
-npm run dist
-```
+> Windows "bilgisayarınızı korudu" uyarısı verirse **Ek bilgi → Yine de çalıştır** deyin.
+
+### Geliştiriciler için
+
+Kurulum dosyasını koddan üretmek için [Node.js](https://nodejs.org/) gerekir:
+
+    cd desktop
+    npm install
+    npm run dist
 
 Kurulum dosyası `desktop/dist/` klasöründe oluşur.
 
