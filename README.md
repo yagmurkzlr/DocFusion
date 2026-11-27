@@ -1,7 +1,7 @@
 # 🚀 DocFusion
 
 İnternet bağlantısı gerektirmeyen, tek tıkla açılan belge dönüştürme ve PDF düzenleme uygulaması.
-Tüm işlemler bilgisayarınızda yapılır; dosyalarınız hiçbir yere yüklenmez.
+Tüm işlemler bilgisayarınızda yapılır; dosyalarınız internete gönderilmez.
 
 ## 📋 Özellikler
 
