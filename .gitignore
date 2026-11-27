@@ -12,9 +12,6 @@ backend/uploads/
 backend/history.json
 backend/.env
 
-# Claude önizleme ayarı
-.claude/
-
 # Sistem dosyaları
 Thumbs.db
 desktop.ini
